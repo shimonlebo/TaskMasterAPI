@@ -37,7 +37,11 @@ namespace TaskMaster.API.Middleware
                 _ => HttpStatusCode.InternalServerError,
             };
 
-            var result = JsonConvert.SerializeObject(new { error = exception.Message });
+            // Do not leak internal exception details to clients on a 500.
+            var message = code == HttpStatusCode.InternalServerError
+                ? "An unexpected error occurred."
+                : exception.Message;
+            var result = JsonConvert.SerializeObject(new { error = message });
             context.Response.ContentType = "application/json";
             context.Response.StatusCode = (int)code;
 

@@ -12,7 +12,7 @@
         }
 
         [Fact]
-        public async void GetTasks_ReturnsAllTasks()
+        public async Task GetTasks_ReturnsAllTasks()
         {
             // Arrange
             var tasks = new List<TaskModel>
@@ -33,7 +33,7 @@
         }
 
         [Fact]
-        public async void GetTaskById_ReturnsTask()
+        public async Task GetTaskById_ReturnsTask()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -50,7 +50,7 @@
         }
 
         [Fact]
-        public async void GetTaskById_ReturnsNotFound()
+        public async Task GetTaskById_ReturnsNotFound()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -66,7 +66,7 @@
         }
 
         [Fact]
-        public async void CreateTask_ReturnsCreatedTask()
+        public async Task CreateTask_ReturnsCreatedTask()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -81,7 +81,7 @@
         }
 
         [Fact]
-        public async void UpdateTask_ReturnsNoContent()
+        public async Task UpdateTask_ReturnsNoContent()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -94,7 +94,7 @@
         }
 
         [Fact]
-        public async void UpdateTask_ReturnsNotFound()
+        public async Task UpdateTask_ReturnsNotFound()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -110,7 +110,7 @@
         }
 
         [Fact]
-        public async void DeleteTaskById_ReturnsNoContent()
+        public async Task DeleteTaskById_ReturnsNoContent()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
@@ -123,7 +123,7 @@
         }
 
         [Fact]
-        public async void DeleteTaskById_ReturnsNotFound()
+        public async Task DeleteTaskById_ReturnsNotFound()
         {
             // Arrange
             var task = new TaskModel { Id = 1, Title = "Task 1", IsComplete = false };
